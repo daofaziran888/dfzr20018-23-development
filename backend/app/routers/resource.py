@@ -78,7 +78,7 @@ def export_entries(
     )
 
 
-@router.get("/{module}/{entry_id}", response_model=dict)
+@router.get("/{module}/{entry_id:int}", response_model=dict)
 def get_entry(module: str, entry_id: int) -> dict[str, Any]:
     service = require_service(module)
     entry = service.get_entry(entry_id)

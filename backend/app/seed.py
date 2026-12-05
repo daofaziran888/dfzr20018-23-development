@@ -382,4 +382,11 @@ SEED_ROWS: dict[str, list[dict[str, Any]]] = {
          "生效版本": "V1.0", "备注说明": "漳县2号地块当归产量预估",
          "关联采收批次": H3, "关联地块": P3},
     ],
+    # ⓭ 施肥结算域：地块用肥结算单、结算施肥回执、额度更正、施肥批准安排、施肥时段。
+    # 初始为空集合，由施肥结算领域服务在业务办理时写入；行结构由服务层持有。
+    "fertilizer_settlement": [],
+    "fert_approval": [],
+    "fert_receipt": [],
+    "fert_adjustment": [],
+    "fert_slot": [],
 }

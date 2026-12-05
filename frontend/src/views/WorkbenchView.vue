@@ -6,6 +6,9 @@
         <p class="page-desc">{{ meta.desc }}</p>
       </div>
       <div class="page-actions">
+        <button v-if="meta.key === 'plot'" class="btn primary" data-testid="plot-fert-workbench" type="button" @click="openFertWorkbench">
+          施肥结算工作台
+        </button>
         <button class="btn primary" data-testid="open-create" type="button" @click="openCreate">
           登记{{ meta.entity }}
         </button>
@@ -51,6 +54,15 @@
           <td>{{ row.status }}</td>
           <td class="row-actions">
             <button
+              v-if="meta.key === 'plot'"
+              class="link fert-entry-link"
+              type="button"
+              :data-testid="`plot-fertilizer-entry-${row.id}`"
+              @click="openPlotFert(row)"
+            >
+              施肥安排
+            </button>
+            <button
               v-for="action in meta.actions"
               :key="action"
               class="link"
@@ -95,6 +107,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { useRouter } from 'vue-router'
 
 import {
   createEntry,
@@ -106,6 +119,7 @@ import {
 import type { EntryRow } from '@/data/types'
 
 const props = defineProps<{ moduleKey: string }>()
+const router = useRouter()
 const meta = moduleMeta(props.moduleKey)
 const rows = ref<EntryRow[]>([])
 const total = ref(0)
@@ -174,6 +188,16 @@ async function runAction(action: string, row: EntryRow) {
   } catch (error) {
     errorMessage.value = error instanceof Error ? error.message : '操作失败'
   }
+}
+
+// 地块台账 → 该地块的施肥安排入口：携带地块编号/登记编号进入施肥结算工作台。
+function openPlotFert(row: EntryRow) {
+  const plotRef = String(row['地块编号'] ?? row['登记编号'] ?? row.id)
+  void router.push(`/plot/${encodeURIComponent(plotRef)}/fertilizer`)
+}
+
+function openFertWorkbench() {
+  void router.push('/fertilizer-settlement')
 }
 
 let requestNumber = 0

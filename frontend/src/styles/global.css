@@ -251,3 +251,7 @@ h2 {
     max-height: 90dvh;
   }
 }
+
+/* 地块台账 → 施肥安排入口 */
+.fert-entry-link { font-weight: 600; }
+a.btn { text-decoration: none; display: inline-flex; align-items: center; }

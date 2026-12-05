@@ -20,6 +20,13 @@ from app.services.shipment import ShipmentService
 from app.services.return_order import ReturnOrderService
 from app.services.price_trend import PriceTrendService
 from app.services.annual_output import AnnualOutputService
+from app.services.fertilizer_settlement import (
+    FertilizerSettlementService,
+    FertApprovalService,
+    FertReceiptService,
+    FertAdjustmentService,
+    FertSlotService,
+)
 
 SERVICES: dict[str, BaseModuleService] = {
     "seed_source": SeedSourceService(),
@@ -27,6 +34,11 @@ SERVICES: dict[str, BaseModuleService] = {
     "cultivation": CultivationService(),
     "pesticide": PesticideService(),
     "fertilizer": FertilizerService(),
+    "fertilizer_settlement": FertilizerSettlementService(),
+    "fert_approval": FertApprovalService(),
+    "fert_receipt": FertReceiptService(),
+    "fert_adjustment": FertAdjustmentService(),
+    "fert_slot": FertSlotService(),
     "irrigation": IrrigationService(),
     "growth": GrowthService(),
     "harvest": HarvestService(),

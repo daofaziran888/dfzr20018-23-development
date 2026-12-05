@@ -63,6 +63,18 @@ export const MODULES: ModuleMeta[] = [
     metrics: ["施肥记录总数", "待确认施肥", "已确认施肥"],
   },
   {
+    key: "fertilizer_settlement",
+    name: "施肥结算",
+    entity: "地块用肥结算单",
+    desc: "按地块与批号核对结算施肥回执，形成可恢复的地块用肥结算单，凭单办理第二次施肥安排。",
+    fields: ["结算单号", "地块", "批号", "实用量", "结算状态", "申请编号", "回执编号", "结算时间", "负责人", "备注说明"],
+    statuses: ["待结算", "已结算", "已撤回"],
+    actions: ["确认结算", "撤回结算单"],
+    hold: null,
+    actionTargets: {"确认结算": "已结算", "撤回结算单": "已撤回"},
+    metrics: ["结算单总数", "待结算", "已结算"],
+  },
+  {
     key: "irrigation",
     name: "灌溉排涝",
     entity: "灌溉记录",
